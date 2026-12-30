@@ -10,6 +10,7 @@ import java.util.Random;
 
 import javax.swing.JButton;
 import javax.swing.JFrame;
+import javax.swing.JLabel;
 import javax.swing.JMenu;
 import javax.swing.JMenuBar;
 import javax.swing.JMenuItem;
@@ -32,9 +33,10 @@ public class LifePanel extends JPanel {
 	private static final Color OLD = new Color(0x14786E);
 
 	private Board board = new Board(COLS, ROWS);
+	private final JLabel livingCells = new JLabel();
 	private final Timer timer = new Timer(120, e -> {
 		board = board.next();
-		repaint();
+		boardChanged();
 	});
 
 	public LifePanel() {
@@ -47,11 +49,16 @@ public class LifePanel extends JPanel {
 					togglePause();
 				} else {
 					board.toggle(e.getX() / CELL, e.getY() / CELL);
-					repaint();
+					boardChanged();
 				}
 			}
 		});
 		timer.start();
+	}
+
+	private void boardChanged() {
+		livingCells.setText("Living cells: " + board.countLiving());
+		repaint();
 	}
 
 	private void togglePause() {
@@ -64,7 +71,7 @@ public class LifePanel extends JPanel {
 
 	public void clear() {
 		board = new Board(COLS, ROWS);
-		repaint();
+		boardChanged();
 	}
 
 	/** Replaces the board with the pattern in its middle, or shows a message if the pattern does not fit. */
@@ -77,7 +84,7 @@ public class LifePanel extends JPanel {
 			return;
 		}
 		board = newBoard;
-		repaint();
+		boardChanged();
 	}
 
 	private JMenuBar createMenuBar() {
@@ -102,7 +109,7 @@ public class LifePanel extends JPanel {
 				}
 			}
 		}
-		repaint();
+		boardChanged();
 	}
 
 	@Override
@@ -137,12 +144,16 @@ public class LifePanel extends JPanel {
 			panel.board.toggle(1, 3);
 			panel.board.toggle(2, 3);
 			panel.board.toggle(3, 3);
+			panel.boardChanged();
 
 			JFrame frame = new JFrame("Pixel Life");
 			frame.add(panel, BorderLayout.CENTER);
 			JButton clear = new JButton("Clear");
 			clear.addActionListener(e -> panel.clear());
-			frame.add(clear, BorderLayout.SOUTH);
+			JPanel south = new JPanel();
+			south.add(clear);
+			south.add(panel.livingCells);
+			frame.add(south, BorderLayout.SOUTH);
 			JButton random = new JButton("Random");
 			random.addActionListener(e -> panel.randomize());
 			frame.add(random, BorderLayout.NORTH);

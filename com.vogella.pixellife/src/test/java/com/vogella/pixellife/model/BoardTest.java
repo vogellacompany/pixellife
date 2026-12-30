@@ -85,4 +85,12 @@ class BoardTest {
 		board.toggle(1, 1);
 		assertEquals(0, board.getAge(1, 1));
 	}
+
+	@Test
+	void shouldCountTheLivingCells() {
+		Board board = boardWith(5, 5, 0, 0, 2, 3, 4, 4);
+		assertEquals(3, board.countLiving());
+		board.toggle(2, 3);
+		assertEquals(2, board.countLiving());
+	}
 }
