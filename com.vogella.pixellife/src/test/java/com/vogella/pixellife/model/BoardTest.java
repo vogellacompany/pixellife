@@ -111,4 +111,9 @@ class BoardTest {
 		board.toggle(1, 1);
 		assertThat(board.isAlive(1, 1)).isTrue();
 	}
+
+	@Test
+	void shouldComputeTheDensity() {
+		assertEquals(0.25, boardWith(4, 4, 0, 0, 1, 1, 2, 2, 3, 3).density());
+	}
 }

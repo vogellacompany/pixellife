@@ -47,6 +47,16 @@ public class Board {
 		setAlive(x, y, !cells[y][x]);
 	}
 
+	/** Returns the share of living cells, between 0.0 and 1.0. */
+	public double density() {
+		return (double) countLiving() / (width * height);
+	}
+
+	/** Returns whether the next generation equals the current one. */
+	public boolean isStillLife() {
+		return equals(next());
+	}
+
 	public boolean isEmpty() {
 		return countLiving() == 0;
 	}
@@ -127,6 +137,7 @@ public class Board {
 		return value;
 	}
 
+	/** Returns the board as text with one line per row. Living cells are '#', dead cells are '.'. */
 	public String render() {
 		StringBuilder sb = new StringBuilder();
 		for (int y = 0; y < height; y++) {
