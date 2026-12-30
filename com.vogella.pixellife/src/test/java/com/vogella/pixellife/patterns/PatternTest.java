@@ -3,6 +3,7 @@ package com.vogella.pixellife.patterns;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.List;
 
@@ -75,5 +76,24 @@ class PatternTest {
 		Board toad = boardWith(PatternLibrary.TOAD, 6, 6, 1, 2);
 		assertNotEquals(toad, toad.next());
 		assertEquals(toad, after(2, toad));
+	}
+
+	@Test
+	void shouldKeepAGliderAliveOnANonSquareBoard() {
+		Board board = new Board(20, 30);
+		PatternLibrary.GLIDER.placeOn(board, 5, 5);
+		for (int i = 0; i < 120; i++) {
+			board = board.next();
+		}
+		int living = 0;
+		for (int x = 0; x < board.getWidth(); x++) {
+			for (int y = 0; y < board.getHeight(); y++) {
+				if (board.isAlive(x, y)) {
+					living++;
+				}
+			}
+		}
+		assertEquals(5, living);
+		assertTrue(board.isAlive(16, 5));
 	}
 }
