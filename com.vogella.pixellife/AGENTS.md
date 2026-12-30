@@ -5,7 +5,7 @@ Pixel Life is Conway's Game of Life in a Swing window.
 ## Code
 
 - Java 25. Use records and `List.of` where they fit.
-- No external libraries in production code. Swing and the JDK are enough.
+- No external libraries in production code, except SWT in the package `swt`.
 - Packages: `model` for the rules, `ui` for Swing, `patterns` for the pattern library.
 - The `model` package must not import `javax.swing` or `java.awt`.
 - Keep Javadoc to one or two sentences and comment only the non-obvious why.
