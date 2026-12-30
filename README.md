@@ -109,6 +109,8 @@ The exercises which plant a bug themselves start and end with a correct project,
 * Git does not store empty packages, so create the package `com.vogella.pixellife.ui` yourself if you start with `before-codegen` to `before-ui`.
 * `before-springboot-tests` already contains the generated Spring Boot project with the three classes of the exercise, so you can skip its creation and `git init`.
 * The `pom.xml` selects the SWT library of your platform with Maven profiles, so that the project builds on Windows, Linux and macOS.
+* From `before-git` on, your clone is already a Git repository.
+  To do the first part of the Git exercise, copy the folder `com.vogella.pixellife` out of the clone and import the copy.
 * The Maven Wrapper of the exercise about it is not part of the tags.
   If you want to use `./mvnw` in a later exercise, create it with `mvn wrapper:wrapper`.
 * `.claude/skills` is a symbolic link.
