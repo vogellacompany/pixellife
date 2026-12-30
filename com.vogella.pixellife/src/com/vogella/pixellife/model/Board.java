@@ -59,22 +59,27 @@ public class Board {
 		Board result = new Board(width, height);
 		for (int y = 0; y < height; y++) {
 			for (int x = 0; x < width; x++) {
-				int n = 0;
-				for (int dy = -1; dy <= 1; dy++) {
-					for (int dx = -1; dx <= 1; dx++) {
-						if (dx == 0 && dy == 0) {
-							continue;
-						}
-						if (isAlive(wrap(x + dx, width), wrap(y + dy, height))) {
-							n++;
-						}
-					}
-				}
+				int neighbors = countNeighbors(y, x);
 				boolean alive = isAlive(x, y);
-				result.cells[y][x] = alive ? (n == 2 || n == 3) : n == 3;
+				result.cells[y][x] = Rules.nextState(alive, neighbors);
 			}
 		}
 		return result;
+	}
+
+	private int countNeighbors(int y, int x) {
+		int n = 0;
+		for (int dy = -1; dy <= 1; dy++) {
+			for (int dx = -1; dx <= 1; dx++) {
+				if (dx == 0 && dy == 0) {
+					continue;
+				}
+				if (isAlive(wrap(x + dx, width), wrap(y + dy, height))) {
+					n++;
+				}
+			}
+		}
+		return n;
 	}
 
 	private static int wrap(int value, int size) {
