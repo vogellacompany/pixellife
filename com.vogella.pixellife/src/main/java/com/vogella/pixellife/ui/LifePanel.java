@@ -34,10 +34,7 @@ public class LifePanel extends JPanel {
 
 	private Board board = new Board(COLS, ROWS);
 	private final JLabel livingCells = new JLabel();
-	private final Timer timer = new Timer(120, e -> {
-		board = board.next();
-		boardChanged();
-	});
+	private final Timer timer = new Timer(120, e -> nextGeneration());
 
 	public LifePanel() {
 		setPreferredSize(new Dimension(COLS * CELL, ROWS * CELL));
@@ -54,6 +51,18 @@ public class LifePanel extends JPanel {
 			}
 		});
 		timer.start();
+	}
+
+	private void nextGeneration() {
+		board = board.next();
+		boardChanged();
+	}
+
+	/** Computes one generation if the game is paused. */
+	private void step() {
+		if (!timer.isRunning()) {
+			nextGeneration();
+		}
 	}
 
 	private void boardChanged() {
@@ -150,8 +159,11 @@ public class LifePanel extends JPanel {
 			frame.add(panel, BorderLayout.CENTER);
 			JButton clear = new JButton("Clear");
 			clear.addActionListener(e -> panel.clear());
+			JButton step = new JButton("Step");
+			step.addActionListener(e -> panel.step());
 			JPanel south = new JPanel();
 			south.add(clear);
+			south.add(step);
 			south.add(panel.livingCells);
 			frame.add(south, BorderLayout.SOUTH);
 			JButton random = new JButton("Random");
