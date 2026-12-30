@@ -10,17 +10,25 @@ public class Board {
 	private final int width;
 	private final int height;
 	private final boolean[][] cells;
+	private final int[][] ages;
 
 	public Board(int width, int height) {
 		this.width = width;
 		this.height = height;
 		this.cells = new boolean[height][width];
+		this.ages = new int[height][width];
 	}
 
 	public Board(int width, int height, boolean[][] cells) {
 		this.width = width;
 		this.height = height;
 		this.cells = cells;
+		this.ages = new int[height][width];
+		for (int y = 0; y < height; y++) {
+			for (int x = 0; x < width; x++) {
+				ages[y][x] = cells[y][x] ? 1 : 0;
+			}
+		}
 	}
 
 	public int getWidth() {
@@ -36,7 +44,7 @@ public class Board {
 	}
 
 	public void toggle(int x, int y) {
-		cells[y][x] = !cells[y][x];
+		setAlive(x, y, !cells[y][x]);
 	}
 
 	public List<int[]> aliveCells() {
@@ -52,7 +60,15 @@ public class Board {
 	}
 
 	public void setAlive(int x, int y, boolean alive) {
-		cells[y][x] = alive;
+		if (cells[y][x] != alive) {
+			cells[y][x] = alive;
+			ages[y][x] = alive ? 1 : 0;
+		}
+	}
+
+	/** Returns 1 for a cell which was just born, plus one for every generation it survived, and 0 for a dead cell. */
+	public int getAge(int x, int y) {
+		return ages[y][x];
 	}
 
 	public Board next() {
@@ -61,7 +77,10 @@ public class Board {
 			for (int x = 0; x < width; x++) {
 				int neighbors = countNeighbors(y, x);
 				boolean alive = isAlive(x, y);
-				result.cells[y][x] = Rules.nextState(alive, neighbors);
+				if (Rules.nextState(alive, neighbors)) {
+					result.cells[y][x] = true;
+					result.ages[y][x] = ages[y][x] + 1;
+				}
 			}
 		}
 		return result;
@@ -103,6 +122,7 @@ public class Board {
 		return sb.toString();
 	}
 
+	// equals and hashCode ignore the ages, so an oscillator equals its start state after one period
 	@Override
 	public int hashCode() {
 		final int prime = 31;

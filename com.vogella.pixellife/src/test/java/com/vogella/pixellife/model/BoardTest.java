@@ -55,4 +55,34 @@ class BoardTest {
 		Board beehive = boardWith(8, 8, 3, 2, 4, 2, 2, 3, 5, 3, 3, 4, 4, 4);
 		assertEquals(beehive, beehive.next());
 	}
+
+	@Test
+	void shouldIncreaseTheAgeOfASurvivingCell() {
+		Board blinker = boardWith(5, 5, 1, 2, 2, 2, 3, 2);
+		assertEquals(1, blinker.getAge(2, 2));
+		assertEquals(4, blinker.next().next().next().getAge(2, 2));
+	}
+
+	@Test
+	void shouldStartWithAgeOneWhenACellIsBorn() {
+		Board blinker = boardWith(5, 5, 1, 2, 2, 2, 3, 2);
+		assertEquals(0, blinker.getAge(2, 1));
+		assertEquals(1, blinker.next().getAge(2, 1));
+		assertEquals(1, blinker.next().next().next().getAge(2, 1));
+	}
+
+	@Test
+	void shouldResetTheAgeWhenACellDies() {
+		Board blinker = boardWith(5, 5, 1, 2, 2, 2, 3, 2);
+		assertEquals(0, blinker.next().getAge(1, 2));
+	}
+
+	@Test
+	void shouldSetTheAgeWhenACellIsToggled() {
+		Board board = new Board(5, 5);
+		board.toggle(1, 1);
+		assertEquals(1, board.getAge(1, 1));
+		board.toggle(1, 1);
+		assertEquals(0, board.getAge(1, 1));
+	}
 }

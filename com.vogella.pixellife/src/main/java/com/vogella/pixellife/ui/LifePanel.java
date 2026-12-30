@@ -27,6 +27,9 @@ public class LifePanel extends JPanel {
 	private static final int COLS = 40;
 	private static final int ROWS = 25;
 	private static final int CELL = 18;
+	private static final int MAX_AGE = 20;
+	private static final Color YOUNG = new Color(0xA8F5EC);
+	private static final Color OLD = new Color(0x14786E);
 
 	private Board board = new Board(COLS, ROWS);
 	private final Timer timer = new Timer(120, e -> {
@@ -105,14 +108,24 @@ public class LifePanel extends JPanel {
 	@Override
 	protected void paintComponent(Graphics g) {
 		super.paintComponent(g);
-		g.setColor(new Color(0x2EC4B6));
 		for (int y = 0; y < ROWS; y++) {
 			for (int x = 0; x < COLS; x++) {
 				if (board.isAlive(x, y)) {
+					g.setColor(colorOf(board.getAge(x, y)));
 					g.fillRoundRect(x * CELL + 1, y * CELL + 1, CELL - 2, CELL - 2, 8, 8);
 				}
 			}
 		}
+	}
+
+	private static Color colorOf(int age) {
+		float share = (Math.min(age, MAX_AGE) - 1) / (float) (MAX_AGE - 1);
+		return new Color(mix(YOUNG.getRed(), OLD.getRed(), share), mix(YOUNG.getGreen(), OLD.getGreen(), share),
+				mix(YOUNG.getBlue(), OLD.getBlue(), share));
+	}
+
+	private static int mix(int from, int to, float share) {
+		return Math.round(from + (to - from) * share);
 	}
 
 	public static void main(String[] args) {
