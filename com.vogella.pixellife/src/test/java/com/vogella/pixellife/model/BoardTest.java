@@ -49,4 +49,10 @@ class BoardTest {
 		}
 		assertEquals(glider, board);
 	}
+
+	@Test
+	void beehiveDoesNotChange() {
+		Board beehive = boardWith(8, 8, 3, 2, 4, 2, 2, 3, 5, 3, 3, 4, 4, 4);
+		assertEquals(beehive, beehive.next());
+	}
 }
