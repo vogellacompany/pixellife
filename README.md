@@ -54,15 +54,23 @@ The two migrations are alternatives, their results are on the branches `solution
 
 ## Check out a tag
 
-Clone the repository and create a branch from the tag you need.
+If you check out a tag directly, Git is on no branch (detached HEAD) and your commits are easy to lose.
+Create your own branch from the tag instead.
 
 ```bash
 git clone https://github.com/vogellacompany/pixellife.git
 cd pixellife
-git switch -c my-work before-ai
+git switch -c my-work before-rules
 ```
 
-An exercise which mentions the main branch means the branch you created here, `my-work` in this example.
+In this repository, `main` already contains the solutions.
+So wherever an exercise says `main` or "main branch", use your branch `my-work`, for example `git switch my-work` instead of `git switch main`.
+
+* The exercises from `before-rules` to `before-buildgit` commit on the main branch: commit on `my-work`.
+  If an exercise creates a branch, for example `toad`, create it from `my-work` and merge it back into `my-work`.
+* The exercise of `before-tests` expects the branch `pattern-library` of the exercise before it.
+  Create it with `git switch -c pattern-library` after the commands above, and merge it into `my-work` at the end.
+
 To start again with another exercise, commit your work and create another branch from its tag.
 
 ## Import into Eclipse
