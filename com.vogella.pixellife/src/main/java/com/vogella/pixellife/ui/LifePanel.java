@@ -6,6 +6,7 @@ import java.awt.Dimension;
 import java.awt.Graphics;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
+import java.util.Random;
 
 import javax.swing.JButton;
 import javax.swing.JFrame;
@@ -57,6 +58,19 @@ public class LifePanel extends JPanel {
 		repaint();
 	}
 
+	public void randomize() {
+		Random random = new Random();
+		board = new Board(COLS, ROWS);
+		for (int y = 0; y < ROWS; y++) {
+			for (int x = 0; x < COLS; x++) {
+				if (random.nextInt(4) == 0) {
+					board.toggle(x, y);
+				}
+			}
+		}
+		repaint();
+	}
+
 	@Override
 	protected void paintComponent(Graphics g) {
 		super.paintComponent(g);
@@ -85,6 +99,9 @@ public class LifePanel extends JPanel {
 			JButton clear = new JButton("Clear");
 			clear.addActionListener(e -> panel.clear());
 			frame.add(clear, BorderLayout.SOUTH);
+			JButton random = new JButton("Random");
+			random.addActionListener(e -> panel.randomize());
+			frame.add(random, BorderLayout.NORTH);
 			frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 			frame.pack();
 			frame.setLocationRelativeTo(null);
