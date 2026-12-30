@@ -36,6 +36,11 @@ public class PatternController {
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Unknown pattern " + name));
     }
 
+    @GetMapping("/{name}/rotated")
+    public Pattern rotated(@PathVariable String name) {
+        return find(name).rotated();
+    }
+
     @PostMapping
     public ResponseEntity<Pattern> add(@RequestBody Pattern pattern) {
         Pattern added = service.add(pattern);
