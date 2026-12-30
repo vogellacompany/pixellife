@@ -86,7 +86,7 @@ public class Board {
 		if (value < 0) {
 			return size - 1;
 		}
-		if (value >= size - 1) {
+		if (value >= size) {
 			return 0;
 		}
 		return value;
