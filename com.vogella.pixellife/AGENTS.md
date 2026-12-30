@@ -19,3 +19,13 @@ Pixel Life is Conway's Game of Life in a Swing window.
 ## Build
 
 - `mvn test` runs the tests.
+
+## Commits and pull requests
+
+- Commit message: a subject line in imperative mood with at most 72 characters,
+  then at most one short paragraph on what changed and, only if it is not obvious, why.
+- No list of changed files, no test protocol and no "Generated with" footer in a commit message.
+- Pull request description: two to six sentences of prose on what changed, why,
+  and the advantage. No headings, no implementation plan, no test plan, no bullet list of changes.
+- Never write that something was not tested.
+- Never push or open a pull request unless I ask for it.

@@ -12,6 +12,10 @@ public final class PatternLibrary {
 	public static final Pattern BLINKER = new Pattern("Blinker", List.of(
 			"OOO"));
 
+	public static final Pattern TOAD = new Pattern("Toad", List.of(
+			".OOO",
+			"OOO."));
+
 	public static final Pattern GLIDER = new Pattern("Glider", List.of(
 			".O.",
 			"..O",
@@ -32,6 +36,6 @@ public final class PatternLibrary {
 	}
 
 	public static List<Pattern> all() {
-		return List.of(BLOCK, BLINKER, GLIDER, GOSPER_GLIDER_GUN);
+		return List.of(BLOCK, BLINKER, TOAD, GLIDER, GOSPER_GLIDER_GUN);
 	}
 }

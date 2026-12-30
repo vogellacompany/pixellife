@@ -1,6 +1,7 @@
 package com.vogella.pixellife.patterns;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import java.util.List;
@@ -67,5 +68,12 @@ class PatternTest {
 		assertThrows(IllegalArgumentException.class, () -> PatternLibrary.GLIDER.placeOn(board, -1, 0));
 		assertThrows(IllegalArgumentException.class, () -> PatternLibrary.GLIDER.placeOn(board, 0, -1));
 		assertEquals(new Board(5, 5), board);
+	}
+
+	@Test
+	void shouldReturnTheToadToItsStartAfterTwoGenerations() {
+		Board toad = boardWith(PatternLibrary.TOAD, 6, 6, 1, 2);
+		assertNotEquals(toad, toad.next());
+		assertEquals(toad, after(2, toad));
 	}
 }
