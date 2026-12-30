@@ -47,7 +47,7 @@ public class PatternService {
         }
         int width = rows.get(0).length();
         for (String row : rows) {
-            if (row.length() > width) {
+            if (row.length() != width) {
                 throw new IllegalArgumentException("All rows must have the same length");
             }
             if (!row.matches("[.O]+")) {
