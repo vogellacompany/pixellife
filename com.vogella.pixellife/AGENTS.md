@@ -15,6 +15,9 @@ Pixel Life is Conway's Game of Life in a Swing window.
 - JUnit Jupiter, test classes in the test folder in the same package as the class.
 - Test method names start with `should`.
 - Every new behavior needs a test. Run all tests before you report a task as done.
+- `mvn test` also runs the SWTBot tests in the package `swt`. They open a window for a moment.
+- Every new button or field of `LifeWindow` gets an SWTBot id and a test.
+- Never add `sleep` or a longer timeout to make a test pass. Explain the cause instead.
 
 ## Build
 

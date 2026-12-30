@@ -13,6 +13,7 @@ import org.eclipse.swt.widgets.Shell;
 import org.eclipse.swt.widgets.Widget;
 
 import com.vogella.pixellife.model.Board;
+import com.vogella.pixellife.patterns.PatternLibrary;
 
 public class LifeWindow {
 
@@ -48,10 +49,11 @@ public class LifeWindow {
         setId(canvas, "board");
 
         Composite buttons = new Composite(shell, SWT.NONE);
-        buttons.setLayout(new GridLayout(3, true));
+        buttons.setLayout(new GridLayout(4, true));
         createButton(buttons, "step", "Step", this::step);
         startButton = createButton(buttons, "start", "Start", this::startOrStop);
         createButton(buttons, "clear", "Clear", this::clear);
+        createButton(buttons, "glider", "Glider", this::placeGlider);
 
         generationLabel = createLabel(shell, "generation");
         livingLabel = createLabel(shell, "living");
@@ -104,6 +106,11 @@ public class LifeWindow {
     private void clear() {
         board = new Board(board.getWidth(), board.getHeight());
         generation = 0;
+        update();
+    }
+
+    private void placeGlider() {
+        PatternLibrary.GLIDER.placeOn(board, 0, 0);
         update();
     }
 
