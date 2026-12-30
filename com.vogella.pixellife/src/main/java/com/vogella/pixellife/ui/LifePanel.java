@@ -10,16 +10,22 @@ import java.util.Random;
 
 import javax.swing.JButton;
 import javax.swing.JFrame;
+import javax.swing.JMenu;
+import javax.swing.JMenuBar;
+import javax.swing.JMenuItem;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
 import javax.swing.Timer;
 
 import com.vogella.pixellife.model.Board;
+import com.vogella.pixellife.patterns.Pattern;
+import com.vogella.pixellife.patterns.PatternLibrary;
 
 public class LifePanel extends JPanel {
 
-	private static final int COLS = 30;
-	private static final int ROWS = 20;
+	private static final int COLS = 40;
+	private static final int ROWS = 25;
 	private static final int CELL = 18;
 
 	private Board board = new Board(COLS, ROWS);
@@ -56,6 +62,31 @@ public class LifePanel extends JPanel {
 	public void clear() {
 		board = new Board(COLS, ROWS);
 		repaint();
+	}
+
+	/** Replaces the board with the pattern in its middle, or shows a message if the pattern does not fit. */
+	private void showPattern(Pattern pattern) {
+		Board newBoard = new Board(COLS, ROWS);
+		try {
+			pattern.placeOn(newBoard, (COLS - pattern.width()) / 2, (ROWS - pattern.height()) / 2);
+		} catch (IllegalArgumentException e) {
+			JOptionPane.showMessageDialog(this, e.getMessage(), pattern.name(), JOptionPane.ERROR_MESSAGE);
+			return;
+		}
+		board = newBoard;
+		repaint();
+	}
+
+	private JMenuBar createMenuBar() {
+		JMenu patterns = new JMenu("Patterns");
+		for (Pattern pattern : PatternLibrary.all()) {
+			JMenuItem item = new JMenuItem(pattern.name());
+			item.addActionListener(e -> showPattern(pattern));
+			patterns.add(item);
+		}
+		JMenuBar menuBar = new JMenuBar();
+		menuBar.add(patterns);
+		return menuBar;
 	}
 
 	public void randomize() {
@@ -102,6 +133,7 @@ public class LifePanel extends JPanel {
 			JButton random = new JButton("Random");
 			random.addActionListener(e -> panel.randomize());
 			frame.add(random, BorderLayout.NORTH);
+			frame.setJMenuBar(panel.createMenuBar());
 			frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 			frame.pack();
 			frame.setLocationRelativeTo(null);
