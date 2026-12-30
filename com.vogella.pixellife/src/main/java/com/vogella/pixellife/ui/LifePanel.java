@@ -6,9 +6,13 @@ import java.awt.Dimension;
 import java.awt.Graphics;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.Random;
 
 import javax.swing.JButton;
+import javax.swing.JFileChooser;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JMenu;
@@ -18,10 +22,12 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
 import javax.swing.Timer;
+import javax.swing.filechooser.FileNameExtensionFilter;
 
 import com.vogella.pixellife.model.Board;
 import com.vogella.pixellife.patterns.Pattern;
 import com.vogella.pixellife.patterns.PatternLibrary;
+import com.vogella.pixellife.patterns.RleParser;
 
 public class LifePanel extends JPanel {
 
@@ -96,6 +102,21 @@ public class LifePanel extends JPanel {
 		boardChanged();
 	}
 
+	private void importRle() {
+		JFileChooser chooser = new JFileChooser();
+		chooser.setFileFilter(new FileNameExtensionFilter("RLE patterns (*.rle)", "rle"));
+		if (chooser.showOpenDialog(this) != JFileChooser.APPROVE_OPTION) {
+			return;
+		}
+		Path file = chooser.getSelectedFile().toPath();
+		try {
+			showPattern(RleParser.parse(Files.readString(file)));
+		} catch (IOException | IllegalArgumentException e) {
+			JOptionPane.showMessageDialog(this, "Cannot import " + file.getFileName() + ": " + e.getMessage(), "Import RLE",
+					JOptionPane.ERROR_MESSAGE);
+		}
+	}
+
 	private JMenuBar createMenuBar() {
 		JMenu patterns = new JMenu("Patterns");
 		for (Pattern pattern : PatternLibrary.all()) {
@@ -103,6 +124,10 @@ public class LifePanel extends JPanel {
 			item.addActionListener(e -> showPattern(pattern));
 			patterns.add(item);
 		}
+		patterns.addSeparator();
+		JMenuItem importRle = new JMenuItem("Import RLE...");
+		importRle.addActionListener(e -> importRle());
+		patterns.add(importRle);
 		JMenuBar menuBar = new JMenuBar();
 		menuBar.add(patterns);
 		return menuBar;
