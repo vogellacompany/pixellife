@@ -47,6 +47,10 @@ public class Board {
 		setAlive(x, y, !cells[y][x]);
 	}
 
+	public boolean isEmpty() {
+		return countLiving() == 0;
+	}
+
 	public int countLiving() {
 		int count = 0;
 		for (int y = 0; y < height; y++) {

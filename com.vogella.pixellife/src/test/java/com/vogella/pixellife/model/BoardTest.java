@@ -1,6 +1,9 @@
 package com.vogella.pixellife.model;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.Test;
 
@@ -92,5 +95,20 @@ class BoardTest {
 		assertEquals(3, board.countLiving());
 		board.toggle(2, 3);
 		assertEquals(2, board.countLiving());
+	}
+
+	@Test
+	void shouldBeEmptyOnlyWithoutLivingCells() {
+		Board board = new Board(5, 5);
+		assertTrue(board.isEmpty());
+		board.toggle(4, 4);
+		assertFalse(board.isEmpty());
+	}
+
+	@Test
+	void shouldToggleACell() {
+		Board board = new Board(5, 5);
+		board.toggle(1, 1);
+		assertThat(board.isAlive(1, 1)).isTrue();
 	}
 }
